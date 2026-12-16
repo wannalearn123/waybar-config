@@ -1,3 +1,5 @@
+@import url("/home/wannagrind/.local/state/omarchy/current/theme/waybar.css");
+
 * {
     /* `otf-font-awesome` is required to be installed for icons */
     font-family: Roboto, Helvetica, Arial, sans-serif, FontAwesome;
@@ -5,8 +7,8 @@
 }
 
 window#waybar {
-    background-color: rgba(37, 27, 27, 0.9);
-    color: #ffffff;
+    background-color: @theme_background_alpha;
+    color: @theme_foreground;
     transition-property: background-color;
     transition-duration: .5s;
 }
@@ -20,16 +22,16 @@ window#waybar.empty {
     background-color: transparent;
 }
 window#waybar.solo {
-    background-color: #FFFFFF;
+    background-color: @theme_background;
 }
 */
 
 window#waybar.termite {
-    background-color: #3F3F3F;
+    background-color: @theme_lighter_background;
 }
 
 window#waybar.chromium {
-    background-color: #000000;
+    background-color: @theme_background;
     border: none;
 }
 
@@ -44,18 +46,19 @@ button {
 /* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
 button:hover {
     background: inherit;
-    box-shadow: inset 0 -3px #ffffff;
+    box-shadow: inset 0 -3px @theme_accent;
 }
 
 /* you can set a style on hover for any module like this */
 #pulseaudio:hover {
-    background-color: #a37800;
+    background-color: @theme_yellow;
+    color: @theme_background;
 }
 
 #workspaces button {
     padding: 0 5px;
     background-color: transparent;
-    color: #ffffff;
+    color: @theme_foreground;
 }
 
 #workspaces button:hover {
@@ -63,22 +66,25 @@ button:hover {
 }
 
 #workspaces button.focused, #workspaces button.active {
-    background-color: #5a2323;
-    box-shadow: inset 0 -3px #ffffff;
+    background-color: @theme_selection;
+    box-shadow: inset 0 -3px @theme_accent;
+    color: @theme_foreground;
 }
 
 #workspaces button.urgent {
-    background-color: #eb4d4b;
+    background-color: @theme_red;
+    color: @theme_background;
 }
 
 #mode {
-    background-color: #5a2323;
-    box-shadow: inset 0 -3px #ffffff;
+    background-color: @theme_selection;
+    box-shadow: inset 0 -3px @theme_accent;
+    color: @theme_foreground;
 }
 
 /* #submap { */
-    /* background-color: #64727D; */
-    /* box-shadow: inset 0 -3px #ffffff; */
+    /* background-color: @theme_muted; */
+    /* box-shadow: inset 0 -3px @theme_accent; */
 /* } */
 
 #clock.time,
@@ -94,15 +100,15 @@ button:hover {
 #custom-media,
 #tray,
 #mode,
-#submap, 
+#submap,
 #idle_inhibitor,
 #scratchpad,
 #power-profiles-daemon,
 #custom-power,
 #mpd {
     padding: 0 10px;
-    color: #ffffff;
-    border: solid 1.5px #ff3333;
+    color: @theme_foreground;
+    border: solid 1.5px @theme_accent;
     /* border-image: linear-gradient(to right, #33ccff, #00ff99) 1; */
     border-radius: 1.5px;
     /* mask:  */
@@ -118,7 +124,7 @@ button:hover {
 
 /* If workspaces is the leftmost module, omit left margin */
 .modules-left > widget:first-child > #workspaces {
-    margin-left: 10;
+    margin-left: 10px;
 }
 
 /* If workspaces is the rightmost module, omit right margin */
@@ -126,41 +132,41 @@ button:hover {
 /*     margin-right: 7; */
 /* } */
 .modules-right > widget {
-    margin-right: 7;
+    margin-right: 7px;
 }
 
 #clock.date,
 #clock.time {
-    /* background-color: #64727D; */
+    /* background-color: @theme_muted; */
 	box-shadow: inset 0 -1px transparent;
 }
 
 /* #battery { */
-/*     background-color: #ffffff; */
-/*     color: #000000; */
+/*     background-color: @theme_foreground; */
+/*     color: @theme_background; */
 /* } */
 /**/
 #battery.charging, #battery.plugged {
-    color: #ffffff;
-    background-color: #402a2a;
+    color: @theme_foreground;
+    background-color: @theme_lighter_background;
 }
 
 #battery.warning:not(.charging) {
-    background-color: #b33636;
-    color: #ffffff;
+    background-color: @theme_red_muted;
+    color: @theme_foreground;
 }
 
 @keyframes blink {
     to {
-        background-color: #ffffff;
-        color: #000000;
+        background-color: @theme_foreground;
+        color: @theme_background;
     }
 }
 
 /* Using steps() instead of linear as a timing function to limit cpu usage */
 #battery.critical:not(.charging) {
-    background-color: #ff3333;
-    color: #ffffff;
+    background-color: @theme_red;
+    color: @theme_background;
     animation-name: blink;
     animation-duration: 0.5s;
     animation-timing-function: steps(12);
@@ -173,92 +179,93 @@ button:hover {
 }
 
 #power-profiles-daemon.performance {
-    background-color: #f53c3c;
-    color: #ffffff;
+    background-color: @theme_red;
+    color: @theme_background;
 }
 
 #power-profiles-daemon.balanced {
-    /* background-color: #2980b9; */
-    /* color: #ffffff; */
+    /* background-color: @theme_blue; */
+    /* color: @theme_foreground; */
 }
 
 #power-profiles-daemon.power-saver {
-    background-color: #2ecc71;
-    color: #000000;
+    background-color: @theme_green;
+    color: @theme_background;
 }
 
 label:focus {
-    background-color: #000000;
+    background-color: @theme_background;
 }
 
 /* #cpu { */
-/*     background-color: #2ecc71; */
-/*     color: #000000; */
+/*     background-color: @theme_green; */
+/*     color: @theme_background; */
 /* } */
 /**/
 /* #memory { */
-/*     background-color: #9b59b6; */
+/*     background-color: @theme_magenta; */
 /* } */
 /**/
 /* #disk { */
-/*     background-color: #964B00; */
+/*     background-color: @theme_orange; */
 /* } */
 /**/
 /* #backlight { */
-/*     background-color: #90b1b1; */
+/*     background-color: @theme_cyan; */
 /* } */
 /**/
 /* #network { */
-/*     background-color: #2980b9; */
+/*     background-color: @theme_blue; */
 /* } */
 /**/
 #network.disconnected {
-    background-color: #690000;
+    background-color: @theme_red_dark;
+    color: @theme_foreground;
 }
 /**/
 /* #pulseaudio { */
-/*     background-color: #f1c40f; */
-/*     color: #000000; */
+/*     background-color: @theme_yellow; */
+/*     color: @theme_background; */
 /* } */
 /**/
 /* #pulseaudio.muted { */
-/*     background-color: #90b1b1; */
-/*     color: #2a5c45; */
+/*     background-color: @theme_muted; */
+/*     color: @theme_dark_background; */
 /* } */
 /**/
 /* #wireplumber { */
-/*     background-color: #fff0f5; */
-/*     color: #000000; */
+/*     background-color: @theme_foreground; */
+/*     color: @theme_background; */
 /* } */
 /**/
 /* #wireplumber.muted { */
-/*     background-color: #f53c3c; */
+/*     background-color: @theme_red; */
 /* } */
 /**/
 /* #custom-media { */
-/*     background-color: #66cc99; */
-/*     color: #2a5c45; */
+/*     background-color: @theme_green; */
+/*     color: @theme_dark_background; */
 /*     min-width: 100px; */
 /* } */
 /**/
 /* #custom-media.custom-spotify { */
-/*     background-color: #66cc99; */
+/*     background-color: @theme_green; */
 /* } */
 /**/
 /* #custom-media.custom-vlc { */
-/*     background-color: #ffa000; */
+/*     background-color: @theme_orange; */
 /* } */
 /**/
 /* #temperature { */
-/*     background-color: #f0932b; */
+/*     background-color: @theme_orange; */
 /* } */
 /**/
 /* #temperature.critical { */
-/*     background-color: #eb4d4b; */
+/*     background-color: @theme_red; */
 /* } */
 
 /* #tray { */
-    /* background-color: #2980b9; */
+    /* background-color: @theme_blue; */
 /* } */
 
 #tray > .passive {
@@ -267,53 +274,52 @@ label:focus {
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
-    background-color: #eb4d4b;
+    background-color: @theme_red;
 }
 
 /* #idle_inhibitor { */
-    /* background-color: #402a2a; */
+    /* background-color: @theme_lighter_background; */
 /* } */
 
 #idle_inhibitor.activated {
-    background-color: #e8d0d0;
-    color: #402a2a;
+    background-color: @theme_selection;
+    color: @theme_foreground;
 }
 
 #mpd {
-    background-color: #66cc99;
-    color: #2a5c45;
+    background-color: @theme_green;
+    color: @theme_background;
 }
 
 #mpd.disconnected {
-    background-color: #f53c3c;
+    background-color: @theme_red;
+    color: @theme_background;
 }
 
 #mpd.stopped {
-    background-color: #90b1b1;
+    background-color: @theme_muted;
+    color: @theme_background;
 }
 
 #mpd.paused {
-    background-color: #51a37a;
+    background-color: @theme_cyan;
+    color: @theme_background;
 }
 
 #language {
-    background: #00b093;
-    color: #740864;
+    background: @theme_cyan;
+    color: @theme_background;
     padding: 0 5px;
     margin: 0 5px;
     min-width: 16px;
 }
 
 #keyboard-state {
-    background: #97e1ad;
-    color: #000000;
+    background: @theme_green;
+    color: @theme_background;
     padding: 0 0px;
     margin: 0 5px;
     min-width: 16px;
-}
-
-#workspaces button.focused, #workspaces button.active {
-	color: #ffffff;
 }
 
 #keyboard-state > label {
@@ -338,20 +344,23 @@ label:focus {
 
 #privacy-item {
     padding: 0 5px;
-    color: white;
+    color: @theme_foreground;
 }
 
 #privacy-item.screenshare {
-    background-color: #cf5700;
+    background-color: @theme_orange;
+    color: @theme_background;
 }
 
 #privacy-item.audio-in {
-    background-color: #1ca000;
+    background-color: @theme_green;
+    color: @theme_background;
 }
 
 #privacy-item.audio-out {
-    background-color: #0069d4;
+    background-color: @theme_blue;
+    color: @theme_background;
 }
 #custom-power {
-	margin-right: 10
-} 
+	margin-right: 10px
+}
